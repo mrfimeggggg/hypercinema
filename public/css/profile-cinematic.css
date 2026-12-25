@@ -1,0 +1,179 @@
+/* HYPERCINEMA — premium cinematic profile page */
+.profile-cinematic-page {
+  width: min(100% - 28px, 720px);
+  max-width: 720px;
+  padding-top: 6.8rem;
+  padding-bottom: 5rem;
+  position: relative;
+  isolation: isolate;
+}
+.profile-cinematic-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 82% 9%, rgba(255,166,65,.20), transparent 32%),
+    radial-gradient(ellipse at 12% 36%, rgba(15,92,220,.22), transparent 42%),
+    linear-gradient(180deg, rgba(2,7,28,.96), rgba(2,5,18,.92));
+}
+.profile-cinematic-page::after {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  height: 34vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .22;
+  background: linear-gradient(0deg, rgba(0,0,0,.1), #020716), url('../assets/cinema-bg.jpg') center bottom / cover no-repeat;
+  mask-image: linear-gradient(to top, #000, transparent);
+}
+.profile-cinematic-page .profile-card {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  padding: clamp(1.15rem, 4vw, 1.8rem);
+  border: 1px solid rgba(255,210,132,.48);
+  border-radius: 25px;
+  background: linear-gradient(145deg, rgba(10,28,67,.88), rgba(4,12,34,.88) 58%, rgba(17,17,36,.88));
+  box-shadow: 0 12px 38px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.10), 0 0 20px rgba(236,174,79,.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.profile-cinematic-page .profile-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255,255,255,.08), transparent 24%, transparent 72%, rgba(255,196,105,.05));
+}
+.profile-cinematic-page .profile-hero-card {
+  padding: clamp(1.8rem, 6vw, 2.6rem) 1.2rem;
+  text-align: center;
+  border-color: rgba(255,211,137,.72);
+  box-shadow: 0 0 24px rgba(255,181,76,.12), inset 0 0 28px rgba(28,83,169,.14);
+}
+.profile-cinematic-page .profile-avatar {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 1.15rem;
+  border-radius: 50%;
+  border: 3px solid #f8d78a;
+  outline: 2px solid rgba(255,255,255,.55);
+  outline-offset: 5px;
+  background: radial-gradient(circle at 30% 20%, #ff5361, #b90c27 58%, #57091d);
+  box-shadow: 0 0 16px rgba(255,44,66,.6), 0 0 35px rgba(255,177,65,.2), inset 0 0 15px rgba(255,255,255,.18);
+  font-size: 2.5rem;
+}
+.profile-cinematic-page .profile-hero-card h1 {
+  margin: .35rem 0 .65rem;
+  color: #fff;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: clamp(1.65rem, 6vw, 2.55rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.profile-cinematic-page .profile-pill {
+  padding: .48rem 1rem;
+  color: #70ffc0;
+  background: rgba(0,190,112,.14);
+  border: 1px solid rgba(48,255,167,.6);
+  box-shadow: 0 0 16px rgba(0,255,153,.18), inset 0 0 12px rgba(0,255,153,.08);
+  font-size: .86rem;
+}
+.profile-cinematic-page .profile-hero-card .muted { color: #aab8d8; }
+.profile-cinematic-page .profile-section-title {
+  color: #fff;
+  font-size: 1.2rem;
+  margin-bottom: .45rem;
+}
+.profile-cinematic-page .profile-card > .muted { color: #9eafd1; }
+.profile-cinematic-page .upgrade-banner {
+  position: relative;
+  margin-top: 1.15rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border-radius: 20px;
+  border: 1px solid rgba(255,91,91,.82);
+  background: linear-gradient(145deg, rgba(93,8,25,.94), rgba(31,5,23,.96));
+  box-shadow: 0 0 22px rgba(255,25,54,.20), inset 0 0 20px rgba(255,65,65,.08);
+}
+.profile-cinematic-page .upgrade-tag { color: #ff777e; }
+.profile-cinematic-page .upgrade-banner h3 { color: #fff; font-size: clamp(1.1rem, 4vw, 1.4rem); }
+.profile-cinematic-page .upgrade-banner p { color: #e0d4dc; line-height: 1.55; }
+.profile-cinematic-page .upgrade-banner .btn-primary {
+  min-height: 52px;
+  border: 1px solid #ff7777;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #ff4545, #c90024);
+  box-shadow: 0 0 18px rgba(255,20,55,.4), inset 0 1px 0 rgba(255,255,255,.28);
+  font-weight: 800;
+}
+.profile-cinematic-page .saved-box {
+  border: 1px solid rgba(176,199,255,.38);
+  border-radius: 17px;
+  background: rgba(3,13,35,.58);
+  box-shadow: inset 0 0 18px rgba(40,100,190,.08);
+}
+.profile-cinematic-page .profile-row {
+  position: relative;
+  z-index: 1;
+  padding: .95rem 0;
+  border-bottom-color: rgba(192,207,245,.16);
+  transition: transform .2s ease, background .2s ease;
+}
+.profile-cinematic-page .profile-row:hover { transform: translateX(4px); }
+.profile-cinematic-page .profile-row strong { color: #fff; font-size: .98rem; }
+.profile-cinematic-page .profile-row .muted { color: #91a4c9; font-size: .82rem; }
+.profile-cinematic-page .profile-row-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  border: 1px solid currentColor;
+  box-shadow: 0 0 14px currentColor, inset 0 0 12px rgba(255,255,255,.08);
+}
+.profile-cinematic-page .profile-row-icon.whatsapp { background: rgba(0,190,105,.18); color: #4dffad; }
+.profile-cinematic-page .profile-row-icon.telegram { background: rgba(0,120,255,.18); color: #57aaff; }
+.profile-cinematic-page .profile-row-icon.updates { background: rgba(255,174,34,.16); color: #ffd06a; }
+.profile-cinematic-page .form-group label { color: #dce6ff; }
+.profile-cinematic-page .form-group input {
+  min-height: 52px;
+  color: #fff;
+  border: 1px solid rgba(190,204,239,.42);
+  border-radius: 14px;
+  background: rgba(4,13,34,.72);
+  box-shadow: inset 0 0 14px rgba(0,0,0,.2);
+}
+.profile-cinematic-page .form-group input:focus {
+  border-color: #f2c879;
+  box-shadow: 0 0 0 3px rgba(242,200,121,.13), 0 0 18px rgba(242,200,121,.12);
+}
+.profile-cinematic-page #btn-pw {
+  min-height: 48px;
+  padding-inline: 1.25rem;
+  color: #fff;
+  border: 1px solid rgba(255,211,137,.75);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(65,48,28,.8), rgba(12,20,43,.9));
+  box-shadow: 0 0 15px rgba(255,194,95,.12);
+}
+.profile-cinematic-page .signout-btn {
+  min-height: 54px;
+  margin: .5rem 0 1rem;
+  color: #ff858d;
+  border: 1px solid rgba(255,64,87,.7);
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(74,5,20,.8), rgba(31,5,20,.9));
+  box-shadow: 0 0 17px rgba(255,24,58,.17);
+  font-weight: 800;
+}
+.profile-cinematic-page .profile-actions .btn { min-height: 46px; }
+@media (max-width: 600px) {
+  .profile-cinematic-page { width: min(100% - 24px, 720px); padding-top: 6rem; padding-bottom: 3.5rem; }
+  .profile-cinematic-page .profile-card { border-radius: 21px; }
+  .profile-cinematic-page .profile-row { gap: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-cinematic-page .profile-row { transition: none; }
+}

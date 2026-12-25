@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#080b13">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>Plans — HYPERCINEMA</title>
+  <meta name="description" content="Compare HYPERCINEMA viewing plans in UGX and review available payment methods.">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site-foundation.css?v=gold-base-20261225">
+  <style>
+    .pricing-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      width: min(1100px, 100% - 2.5rem);
+      gap: 1rem;
+    }
+    .price-card .price { font-size: 1.65rem; }
+    .price-card { position: relative; padding: 1.35rem; overflow: visible; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .price-card:hover { transform: translateY(-5px); }
+    .price-card.featured {
+      border: 2px solid #ff3948;
+      background: linear-gradient(155deg, rgba(112, 7, 22, .72), rgba(8, 17, 49, .97) 62%);
+      box-shadow: 0 0 0 1px rgba(255, 80, 92, .18), 0 0 22px rgba(255, 35, 55, .38), inset 0 0 24px rgba(255, 35, 55, .10);
+      transform: translateY(-5px);
+    }
+    .price-card.featured::before {
+      content: 'MOST POPULAR'; position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      padding: .34rem .85rem; border-radius: 999px; white-space: nowrap; font-size: .68rem; font-weight: 800; letter-spacing: .09em;
+      color: #fff; background: linear-gradient(180deg, #ff5964, #b90018); border: 1px solid rgba(255,220,180,.75);
+      box-shadow: 0 0 16px rgba(255, 35, 55, .65);
+    }
+    .price-card.featured .price { color: #fff; text-shadow: 0 0 15px rgba(255, 55, 70, .42); }
+    .price-card.featured .btn { background: linear-gradient(180deg, #ff4b56, #c9001d); border-color: #ff7a80; box-shadow: 0 0 18px rgba(255, 30, 55, .42); }
+    .price-card.yearly-plan {
+      border: 2px solid #d9ad58;
+      background: linear-gradient(155deg, rgba(88, 61, 20, .38), rgba(8, 17, 49, .97) 60%);
+      box-shadow: 0 0 0 1px rgba(255, 218, 140, .18), 0 0 23px rgba(225, 170, 67, .28), inset 0 0 25px rgba(255, 202, 105, .08);
+    }
+    .price-card.yearly-plan::before {
+      content: 'PREMIUM VALUE'; position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      padding: .34rem .85rem; border-radius: 999px; white-space: nowrap; font-size: .68rem; font-weight: 800; letter-spacing: .09em;
+      color: #241605; background: linear-gradient(180deg, #ffe9a4, #c99436); border: 1px solid #fff0c5;
+      box-shadow: 0 0 16px rgba(236, 183, 79, .5);
+    }
+    .price-card.yearly-plan .price { color: #ffe2a0; text-shadow: 0 0 14px rgba(255, 194, 79, .34); }
+    .price-card.yearly-plan .btn { color: #251705; background: linear-gradient(180deg, #ffe49a, #c18a2e); border-color: #ffedb8; box-shadow: 0 0 16px rgba(219, 164, 61, .34); }
+    .price-card ul { padding-left: 1.1rem; }
+    .price-card li { margin: .35rem 0; }
+    @media (max-width: 560px) {
+      .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); width: calc(100% - 1.25rem); gap: .8rem; }
+      .price-card { padding: 1.05rem .85rem; }
+      .price-card .price { font-size: 1.35rem; }
+      .price-card h3 { font-size: 1rem; }
+      .price-card.featured { transform: none; }
+    }
+    .trial-banner {
+      width: min(1100px, 100% - 2.5rem);
+      margin: 0 auto 2rem;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(229,9,20,0.15), rgba(212,160,23,0.08));
+      border: 1px solid rgba(229,9,20,0.35);
+      text-align: center;
+      font-size: 0.9375rem;
+    }
+    .trial-banner strong { color: var(--gold-soft); }
+  </style>
+  <link rel="stylesheet" href="/css/site-refinements.css?v=gold-cta-20261225">
+  <link rel="stylesheet" href="/css/hypercinema-mockup.css?v=mockup-v4-banner-20261225">
+</head>
+<body>
+  <header class="nav scrolled" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="logo" aria-label="HYPERCINEMA home">
+        <img class="logo-img" src="assets/logo.png" alt="HYPERCINEMA" height="40">
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/movies">Movies</a>
+        <a href="/series">Series</a>
+        <a href="/live">Live TV</a>
+        <a href="/non-translated">Non Translated</a>
+        <a href="/adult">18+</a>
+        <a href="/pricing" class="active">Plans</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="/profile" class="btn btn-ghost btn-sm">Profile</a>
+        <button class="search-toggle" type="button" data-search-open aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <a href="/login" class="btn btn-ghost">Sign in</a>
+        <a href="/register" class="btn btn-primary">Start free</a>
+        <button class="menu-toggle" type="button" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="pricing-hero">
+    <h1>Choose your <span class="accent-word">plan</span></h1>
+    <p>Pay with MTN or Airtel Mobile Money</p>
+  </section>
+
+  <div class="trial-banner">
+    <strong>Free 1-day trial</strong> for every new user. Sign up and start watching immediately — then pick a plan when ready.
+  </div>
+
+  <div class="pricing-grid" id="pricing-grid">
+    <!-- filled by JS -->
+  </div>
+
+  <p style="text-align:center;color:var(--text-dim);font-size:0.8125rem;max-width:480px;margin:0 auto 3rem;padding:0 1rem">
+    You will receive a Mobile Money prompt on your phone. Approve it to activate your plan instantly.
+  </p>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="logo">
+          <img class="logo-img" src="assets/logo.png" alt="HYPERCINEMA" height="36">
+        </a>
+        <p class="footer-about-copy">At Hypercinema, we believe movies are not just watched, they are felt. From action that gets your heart racing, to comedy that makes you laugh, to stories that inspire you — we bring the cinema to your phone.</p>
+        <div class="footer-signature"><span class="footer-signature-mark" aria-hidden="true">▷</span><span>© 2026 <strong>HYPERCINEMA.</strong> Beyond the screen.</span></div>
+        <div class="footer-support">
+          <div class="support-label">Support</div>
+          <div class="support-bar">
+            <a class="support-pill" href="https://wa.me/256747662133" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="support-pill" href="https://t.me/Agentisaac256" target="_blank" rel="noopener">Telegram</a>
+            <a class="support-pill" href="https://whatsapp.com/channel/0029VbEbcWSJJhzP6FFCkK1r" target="_blank" rel="noopener">Updates</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/about">About us</a>
+        <a href="/privacy">Privacy &amp; Terms</a>
+        <a href="/movies">Movies</a>
+        <a href="/series">Series</a>
+        <a href="/pricing">Plans</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 HYPERCINEMA · Beyond the screen</span></div>
+  </footer>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-label="Search">
+    <div class="search-bar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="Search movies & series…" autocomplete="off">
+      <button class="search-close" type="button" data-search-close aria-label="Close">×</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+
+  <div class="pay-modal" id="pay-modal">
+    <div class="pay-modal-backdrop" data-pay-close></div>
+    <div class="pay-modal-panel">
+      <h2 id="pay-title">Pay with Mobile Money</h2>
+      <p class="pay-sub" id="pay-sub">Enter the number that will receive the payment prompt (MTN or Airtel).</p>
+      <form id="pay-form">
+        <div class="form-group">
+          <label for="pay-phone">Phone number</label>
+          <input type="tel" id="pay-phone" name="phone" placeholder="07XXXXXXXX" required autocomplete="tel">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%" id="pay-submit">Send prompt</button>
+        <button type="button" class="btn btn-ghost" style="width:100%;margin-top:0.5rem" data-pay-close>Cancel</button>
+      </form>
+      <p class="pay-status" id="pay-status" role="status"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js?v=bottomnav-gold-20261225"></script>
+  <script>
+    const PLANS_FALLBACK = [
+      { id: '1d', label: '1 Day Pass', days: 1, price: 990 },
+      { id: '3d', label: '3 Day Pass', days: 3, price: 1700 },
+      { id: '7d', label: '7 Day Pass', days: 7, price: 4500 },
+      { id: '14d', label: '14 Day Pass', days: 14, price: 9000 },
+      { id: '30d', label: 'Monthly', days: 30, price: 11500, featured: true },
+      { id: '3m', label: '3 Months', days: 90, price: 23000 },
+      { id: '6m', label: '6 Months', days: 180, price: 55000 },
+      { id: '1y', label: 'Yearly', days: 365, price: 99000, best: true }
+    ];
+
+    let selectedPlan = null;
+    let pollTimer = null;
+
+    function formatPrice(n) {
+      return Number(n).toLocaleString('en-UG');
+    }
+
+    function renderPlans(plans) {
+      const grid = document.getElementById('pricing-grid');
+      grid.innerHTML = plans.map((p) => `
+        <article class="price-card${p.featured ? ' featured' : ''}${p.best ? ' yearly-plan' : ''}">
+          <h3>${escapeHtml(p.label)}</h3>
+          <p style="color:var(--text-muted);font-size:0.8rem">${p.days} day${p.days > 1 ? 's' : ''} access</p>
+          <div class="price">${formatPrice(p.price)} <span>UGX</span></div>
+          <ul>
+            <li>All movies &amp; series</li>
+            <li>All available Live TV</li>
+            <li>HD / Full HD where available</li>
+          </ul>
+          <button type="button" class="btn ${p.featured ? 'btn-primary' : p.best ? 'btn-gold' : 'btn-ghost'}" style="width:100%" data-plan="${p.id}">
+            Pay now
+          </button>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-plan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!Auth.isLoggedIn()) {
+            Auth.showGate('Sign in or create an account so we can attach your subscription after payment.', [
+              { label: 'Create account', href: '/register', primary: true },
+              { label: 'Sign in', href: '/login' },
+              { label: 'Not now', close: true }
+            ]);
+            return;
+          }
+          selectedPlan = plans.find((x) => x.id === btn.dataset.plan);
+          openPayModal();
+        });
+      });
+    }
+
+    function openPayModal() {
+      const modal = document.getElementById('pay-modal');
+      document.getElementById('pay-title').textContent = `Pay ${formatPrice(selectedPlan.price)} UGX — ${selectedPlan.label}`;
+      document.getElementById('pay-sub').textContent = 'Enter your MTN or Airtel number. We will send a payment approval prompt to that phone.';
+      document.getElementById('pay-status').textContent = '';
+      document.getElementById('pay-status').className = 'pay-status';
+      document.getElementById('pay-submit').disabled = false;
+      modal.classList.add('open');
+    }
+
+    function closePayModal() {
+      document.getElementById('pay-modal').classList.remove('open');
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    }
+
+    document.querySelectorAll('[data-pay-close]').forEach((el) => {
+      el.addEventListener('click', closePayModal);
+    });
+
+    document.getElementById('pay-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const phone = document.getElementById('pay-phone').value.trim();
+      const status = document.getElementById('pay-status');
+      const submit = document.getElementById('pay-submit');
+      const user = Auth.getUser();
+      const session = Auth.getSession();
+      const userId = session?.email || user?.email || user?.id;
+      if (!userId) {
+        status.textContent = 'Please sign in first.';
+        status.className = 'pay-status err';
+        return;
+      }
+      submit.disabled = true;
+      status.textContent = 'Contacting MarzPay and sending your phone prompt…';
+      status.className = 'pay-status';
+      try {
+        const res = await fetch('/api/payments/initiate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            planId: selectedPlan.id,
+            phone,
+            userId,
+            email: userId
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Payment failed');
+        status.textContent = data.message || 'Prompt sent. Check your phone and enter your Mobile Money PIN to approve.';
+        status.className = 'pay-status ok';
+
+        // Poll until completed
+        let tries = 0;
+        if (pollTimer) clearInterval(pollTimer);
+        pollTimer = setInterval(async () => {
+          tries += 1;
+          if (tries > 40) {
+            clearInterval(pollTimer);
+            status.textContent = 'Still waiting. You can close this and check Profile — we will update your plan when payment succeeds.';
+            return;
+          }
+          try {
+            const st = await fetch(`/api/payments/status?reference=${encodeURIComponent(data.reference)}`);
+            const sj = await st.json();
+            if (sj.status === 'completed' || sj.status === 'success') {
+              clearInterval(pollTimer);
+              if (sj.user) Auth.updateUser(sj.user);
+              else if (sj.planEnds) {
+                Auth.updateUser({
+                  plan: selectedPlan.id,
+                  planLabel: selectedPlan.label,
+                  planEnds: sj.planEnds,
+                  trial: false
+                });
+              }
+              status.textContent = `Payment successful! ${selectedPlan.label} is now active.`;
+              status.className = 'pay-status ok';
+              submit.textContent = 'Done';
+              setTimeout(() => {
+                closePayModal();
+                location.href = '/profile';
+              }, 1800);
+            } else if (['failed', 'cancelled', 'canceled'].includes(String(sj.status).toLowerCase())) {
+              clearInterval(pollTimer);
+              status.textContent = 'Payment was not completed or was declined. You can try again.';
+              status.className = 'pay-status err';
+              submit.disabled = false;
+            }
+          } catch (_) {}
+        }, 3000);
+      } catch (err) {
+        status.textContent = err.message || 'Could not start payment';
+        status.className = 'pay-status err';
+        submit.disabled = false;
+      }
+    });
+
+    (async () => {
+      try {
+        const data = await api('/plans');
+        renderPlans(data.plans || PLANS_FALLBACK);
+      } catch {
+        renderPlans(PLANS_FALLBACK);
+      }
+      // Refresh subscription status if logged in
+      if (Auth.isLoggedIn()) Auth.refreshUser();
+    })();
+  </script>
+  <script src="/js/navigation-performance.js" defer></script>
+  <script src="/js/pwa-install.js" defer></script>
+</body>
+</html>

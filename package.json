@@ -1,0 +1,17 @@
+{
+  "name": "hypercinema",
+  "version": "1.0.0",
+  "description": "HYPERCINEMA \u2014 Beyond the Screen (Node.js)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check routes/api.js && node --check services/tmdb.js && node --check services/ugmov.js && node --check public/js/auth.js && node --check public/js/catalogue.js && node --check public/js/config.js && node --check public/js/home.js && node --check public/js/live.js && node --check public/js/navigation-performance.js && node --check public/js/pwa-install.js && node --check public/js/title.js && node --check public/js/ui.js && node --check public/admin/admin.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true,
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

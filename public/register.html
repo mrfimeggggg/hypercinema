@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#080b13">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>Create account — HYPERCINEMA</title>
+  <meta name="description" content="Create a HYPERCINEMA account and review your available trial and membership options.">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site-foundation.css?v=gold-base-20261225">
+  <link rel="stylesheet" href="css/auth-cinematic.css">
+  <link rel="stylesheet" href="/css/site-refinements.css?v=gold-cta-20261225">
+  <link rel="stylesheet" href="/css/hypercinema-mockup.css?v=mockup-v4-banner-20261225">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <a href="/" class="logo" style="justify-content:center">
+        <img class="logo-img" src="assets/logo.png" alt="HYPERCINEMA" height="52">
+      </a>
+      <h1>Start free</h1>
+      <p class="subtitle">Create your account and get a <strong style="color:var(--gold-soft)">free 1-day trial</strong>. No payment required to begin.</p>
+
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Create account & start trial</button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account? <a href="/login">Sign in</a>
+      </p>
+      <p id="auth-msg" class="status hidden" style="margin-top:1rem;font-size:0.875rem"></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('register-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const msg = document.getElementById('auth-msg');
+
+      if (!name || !email || password.length < 6) {
+        msg.textContent = 'Fill all fields. Password needs at least 6 characters.';
+        msg.classList.remove('hidden');
+        msg.classList.add('error');
+        return;
+      }
+
+      msg.textContent = 'Creating account…';
+      msg.classList.remove('hidden', 'error');
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Registration failed');
+        localStorage.setItem('hypercinema_user', JSON.stringify(data.user));
+        localStorage.setItem('hypercinema_session', JSON.stringify(data.session));
+        msg.textContent = 'Account created. Your free 1-day trial is active.';
+        setTimeout(() => { location.href = '/'; }, 900);
+      } catch (err) {
+        msg.textContent = err.message || 'Could not create your account. Please try again.';
+        msg.classList.add('error');
+      }
+    });
+  </script>
+  <script src="js/auth.js"></script>
+  <script src="/js/navigation-performance.js" defer></script>
+  <script src="/js/pwa-install.js" defer></script>
+</body>
+</html>

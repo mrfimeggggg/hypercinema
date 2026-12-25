@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#05070d">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="description" content="HYPERCINEMA — Beyond the screen. Discover films and series.">
+  <title>HYPERCINEMA — Beyond the Screen</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site-foundation.css?v=gold-base-20261225">
+  <link rel="stylesheet" href="/css/site-refinements.css?v=gold-cta-20261225">
+  <link rel="stylesheet" href="/css/hypercinema-mockup.css?v=mockup-v5-banners-20261225">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="logo logo-wordmark" aria-label="HYPERCINEMA home">
+        <span class="logo-crown" aria-hidden="true">♛</span>
+        <span class="logo-text">HYPERCINEMA</span>
+      </a>
+
+            <nav class="nav-links" aria-label="Main">
+        <a href="/" class="active">Home</a>
+        <a href="/movies">Movies</a>
+        <a href="/series">Series</a>
+        <a href="/series">TV Shows</a>
+        <a href="/live">Live TV</a>
+        <a href="/profile">My List</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="search-toggle" type="button" data-search-open aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button class="nav-bell" type="button" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5"/><path d="M9.5 17a2.5 2.5 0 0 0 5 0"/></svg>
+        </button>
+        <a href="/profile" class="nav-avatar" aria-label="Account">K</a>
+        <a href="/login" class="btn btn-ghost nav-signin-btn">Sign in</a>
+        <a href="/register" class="btn btn-primary nav-cta-btn">Start free</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-skeleton" aria-hidden="true" style="height:1.2rem;width:6rem;border-radius:999px;background:rgba(255,255,255,0.08);margin-bottom:1rem"></div>
+      <div class="hero-skeleton" aria-hidden="true" style="height:2.4rem;width:min(320px,70%);border-radius:8px;background:rgba(255,255,255,0.06)"></div>
+    </div>
+  </section>
+
+  <p id="home-status" class="status hidden" role="status"></p>
+
+  <main>
+    <div class="container home-filters-wrap">
+      <div class="genre-bar" id="home-genres" role="tablist" aria-label="Genres">
+        <button type="button" class="genre-chip active" data-genre="all">All</button>
+        <button type="button" class="genre-chip" data-genre="action">Action</button>
+        <button type="button" class="genre-chip" data-genre="horror">Horror</button>
+        <button type="button" class="genre-chip" data-genre="romance">Romance</button>
+        <button type="button" class="genre-chip" data-genre="comedy">Comedy</button>
+        <button type="button" class="genre-chip" data-genre="drama">Drama</button>
+        <button type="button" class="genre-chip" data-genre="thriller">Thriller</button>
+        <button type="button" class="genre-chip" data-genre="sci-fi">Sci-Fi</button>
+      </div>
+    </div>
+
+    <section class="section row">
+      <div class="container">
+        <div class="section-header">
+          <h2>Trending Now</h2>
+          <a class="see-all" href="/movies">See all →</a>
+        </div>
+        <div class="row-track" id="trending-track"></div>
+      </div>
+    </section>
+
+    <section class="section row">
+      <div class="container">
+        <div class="section-header">
+          <h2>Popular Movies</h2>
+          <a class="see-all" href="/movies">See all</a>
+        </div>
+        <div class="row-track" id="popular-track"></div>
+      </div>
+    </section>
+
+    <section class="section row">
+      <div class="container">
+        <div class="section-header">
+          <h2>Recommended For You</h2>
+          <a class="see-all" href="/movies">See all</a>
+        </div>
+        <div class="row-track" id="toprated-track"></div>
+      </div>
+    </section>
+
+    <section class="section row">
+      <div class="container">
+        <div class="section-header">
+          <h2>Ugandan &amp; African Cinema</h2>
+          <a class="see-all" href="/movies">See all</a>
+        </div>
+        <div class="row-track" id="upcoming-track"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="logo">
+          <img class="logo-img" src="assets/logo.png" alt="HYPERCINEMA" height="36">
+        </a>
+        <p class="footer-about-copy">Browse movies, series and live television in one place. Explore the catalogue, save titles for later and manage your viewing access from your HYPERCINEMA account.</p>
+                <div class="footer-signature"><span class="footer-signature-mark" aria-hidden="true">▷</span><span>© 2026 <strong>HYPERCINEMA.</strong> Beyond the screen.</span></div>
+        <div class="footer-support">
+          <div class="support-label">Support</div>
+          <div class="support-bar">
+            <a class="support-pill" href="https://wa.me/256747662133" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="support-pill" href="https://t.me/Agentisaac256" target="_blank" rel="noopener">Telegram</a>
+            <a class="support-pill" href="https://whatsapp.com/channel/0029VbEbcWSJJhzP6FFCkK1r" target="_blank" rel="noopener">Updates</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/about">About us</a>
+        <a href="/privacy">Privacy &amp; Terms</a>
+        <a href="/movies">Movies</a>
+        <a href="/series">Series</a>
+        <a href="/pricing">Plans</a>
+        <a href="/login">Sign in</a>
+        <a href="https://wa.me/256747662133" target="_blank" rel="noopener">Support</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HYPERCINEMA. Beyond the screen. Movie data provided by Developers Hyperbotics.</span>
+      <span></span>
+    </div>
+  </footer>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-label="Search">
+    <div class="search-bar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="Search movies & series…" autocomplete="off" aria-label="Search">
+      <button class="search-close" type="button" data-search-close aria-label="Close">×</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js?v=bottomnav-gold-20261225"></script>
+  <script src="js/home.js?v=spotlight-banners-20261225"></script>
+  <script src="/js/navigation-performance.js" defer></script>
+  <script src="/js/pwa-install.js" defer></script>
+</body>
+</html>

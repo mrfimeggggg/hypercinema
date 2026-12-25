@@ -1,0 +1,23 @@
+
+.adult-lock-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(1,5,18,.88);backdrop-filter:blur(15px);overflow-y:auto}
+.adult-lock-screen[hidden]{display:none}
+.adult-lock-card{width:min(470px,100%);padding:30px 25px 24px;border:1px solid rgba(255,197,99,.78);border-radius:25px;background:radial-gradient(ellipse at 50% 0,rgba(34,77,148,.5),transparent 45%),linear-gradient(145deg,rgba(7,25,62,.98),rgba(3,8,25,.99));box-shadow:0 0 36px rgba(255,181,66,.2),0 24px 80px rgba(0,0,0,.6),inset 0 1px rgba(255,255,255,.14);color:#f7f8ff;text-align:left}
+.adult-lock-emblem{width:82px;height:82px;margin:0 auto 17px;display:grid;place-items:center;border-radius:50%;font-size:38px;background:radial-gradient(circle,#7d1621,#180d22 70%);border:2px solid #ff6267;box-shadow:0 0 25px rgba(255,36,53,.48),inset 0 0 18px rgba(255,200,125,.2)}
+.adult-lock-kicker{display:block;text-align:center;color:#f4c66d;font-size:.72rem;font-weight:800;letter-spacing:.2em}
+.adult-lock-card h2{text-align:center;font:800 clamp(1.7rem,5vw,2.1rem)/1.2 Outfit,Inter,sans-serif;margin:8px 0 10px}
+.adult-lock-copy{text-align:center;color:#b9c7e1;line-height:1.6;margin:0 auto 22px;max-width:360px}
+.adult-age-check{display:flex;align-items:flex-start;gap:11px;padding:14px;border:1px solid rgba(238,194,109,.45);border-radius:13px;background:rgba(8,21,49,.78);color:#f2f5ff;line-height:1.4}
+.adult-age-check input{width:19px;height:19px;accent-color:#18c65c;flex:0 0 auto;margin:1px 0 0}
+.adult-pass-label{display:block;margin:19px 0 8px;font-weight:700;color:#f7e5bd}
+.adult-pass-wrap{display:flex;align-items:center;gap:8px;border:1px solid rgba(238,194,109,.62);border-radius:13px;background:rgba(2,10,29,.8);padding:0 12px;box-shadow:inset 0 0 13px rgba(0,0,0,.25)}
+.adult-pass-wrap:focus-within{border-color:#ffe19a;box-shadow:0 0 0 3px rgba(244,196,103,.12)}
+.adult-pass-wrap input{width:100%;min-width:0;height:53px;border:0;outline:0;background:transparent;color:white;font:inherit}
+.adult-pass-wrap input::placeholder{color:#8292b1}
+.adult-pass-wrap button{border:0;background:transparent;color:#f2cb7d;font-weight:700;cursor:pointer;padding:8px}
+.adult-lock-error{min-height:20px;margin:9px 0 0;color:#ff777e;font-size:.88rem}
+.adult-unlock-btn{width:100%;height:57px;border:1px solid #ff9a84;border-radius:14px;background:linear-gradient(180deg,#ff454a,#c9001b);box-shadow:0 0 22px rgba(255,24,47,.4),inset 0 1px rgba(255,255,255,.3);color:white;font:800 1.05rem Outfit,Inter,sans-serif;cursor:pointer}
+.adult-unlock-btn span{float:right;font-size:1.5rem;line-height:1;margin-right:9px}
+.adult-unlock-btn:disabled{opacity:.65;cursor:wait}
+.adult-back-link{display:block;text-align:center;color:#d8e2f8;text-decoration:none;margin:18px 0 0}
+.adult-lock-foot{display:block;text-align:center;color:#7e91b6;margin-top:18px;line-height:1.4}
+@media(max-width:480px){.adult-lock-screen{padding:13px}.adult-lock-card{padding:24px 17px 20px;border-radius:20px}}

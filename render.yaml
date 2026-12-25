@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: hypercinema
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hypercinema-db
+          property: connectionString
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: UGMOV_API_KEY
+        sync: false
+      - key: MARZPAY_API_KEY
+        sync: false
+      - key: MARZPAY_API_SECRET
+        sync: false
+      - key: MARZPAY_CALLBACK_URL
+        sync: false
+      - key: ADULT_ACCESS_PASSCODE
+        sync: false
+      - key: ADULT_ACCESS_SECRET
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+
+databases:
+  - name: hypercinema-db
+    databaseName: hypercinema
+    user: hypercinema
+    plan: basic

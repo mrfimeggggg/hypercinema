@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#080b13">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>18+ Adult — HYPERCINEMA</title>
+  <meta name="description" content="Browse the HYPERCINEMA 18+ section. Access is restricted to adults and requires the site access passcode.">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site-foundation.css?v=gold-base-20261225">
+  <link rel="stylesheet" href="css/adult-lock.css">
+  <link rel="stylesheet" href="/css/site-refinements.css?v=gold-cta-20261225">
+  <link rel="stylesheet" href="/css/hypercinema-mockup.css?v=mockup-v4-banner-20261225">
+</head>
+<body data-endpoint="/adult">
+  <header class="nav scrolled" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="logo" aria-label="HYPERCINEMA home">
+        <img class="logo-img" src="assets/logo.png" alt="HYPERCINEMA" height="40">
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/movies">Movies</a>
+        <a href="/series">Series</a>
+        <a href="/live">Live TV</a>
+        <a href="/non-translated">Non Translated</a>
+        <a href="/adult" class="active">18+</a>
+        <a href="/pricing">Plans</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="/profile" class="btn btn-ghost btn-sm">Profile</a>
+        <button class="search-toggle" type="button" data-search-open aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <a href="/login" class="btn btn-ghost">Sign in</a>
+        <a href="/register" class="btn btn-primary">Start free</a>
+              <button class="menu-toggle" type="button" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+</div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:0;padding-bottom:3rem">
+    <header class="page-header">
+      <h1>18+ Adult</h1>
+      <p>Stream in browser or download MP4 when available.</p>
+    </header>
+    <p id="catalogue-status" class="status" role="status">Loading…</p>
+    <div class="movie-grid" id="catalogue-grid"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="logo"><img class="logo-img" src="assets/logo.png" alt="HYPERCINEMA" height="36"></a>
+        <p class="footer-about-copy">At Hypercinema, we believe movies are not just watched, they are felt. From action that gets your heart racing, to comedy that makes you laugh, to stories that inspire you — we bring the cinema to your phone.</p>
+        <div class="footer-signature"><span class="footer-signature-mark" aria-hidden="true">▷</span><span>© 2026 <strong>HYPERCINEMA.</strong> Beyond the screen.</span></div>
+        <div class="footer-support">
+          <div class="support-label">Support</div>
+          <div class="support-bar">
+            <a class="support-pill" href="https://wa.me/256747662133" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="support-pill" href="https://t.me/Agentisaac256" target="_blank" rel="noopener">Telegram</a>
+            <a class="support-pill" href="https://whatsapp.com/channel/0029VbEbcWSJJhzP6FFCkK1r" target="_blank" rel="noopener">Updates</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 HYPERCINEMA</span></div>
+  </footer>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-label="Search">
+    <div class="search-bar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="Search movies & series…" autocomplete="off">
+      <button class="search-close" type="button" data-search-close aria-label="Close">×</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+
+    
+  <div class="adult-lock-screen" id="adult-lock-screen" role="dialog" aria-modal="true" aria-labelledby="adult-lock-title">
+    <form class="adult-lock-card" id="adult-unlock-form">
+      <div class="adult-lock-emblem" aria-hidden="true">🔒</div>
+      <span class="adult-lock-kicker">RESTRICTED ACCESS</span>
+      <h2 id="adult-lock-title">18+ verification</h2>
+      <p class="adult-lock-copy">This section is restricted to adults. Confirm that you are 18 or older and enter the administrator passcode to continue.</p>
+      <label class="adult-age-check">
+        <input type="checkbox" id="adult-age-confirm" required>
+        <span>I confirm that I am 18 years old or above.</span>
+      </label>
+      <label class="adult-pass-label" for="adult-passcode">Administrator passcode</label>
+      <div class="adult-pass-wrap">
+        <input id="adult-passcode" name="passcode" type="password" autocomplete="current-password" placeholder="Enter admin passcode" required minlength="8">
+        <button type="button" id="adult-pass-toggle" aria-label="Show passcode">Show</button>
+      </div>
+      <p class="adult-lock-error" id="adult-lock-error" role="alert" aria-live="polite"></p>
+      <button class="adult-unlock-btn" type="submit" id="adult-unlock-btn">Verify &amp; continue <span>›</span></button>
+      <a class="adult-back-link" href="/">Return to HYPERCINEMA</a>
+      <small class="adult-lock-foot">Access is verified securely by the HYPERCINEMA server.</small>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js?v=bottomnav-gold-20261225"></script>
+  <script>
+    (async function () {
+      const lock = document.getElementById('adult-lock-screen');
+      const form = document.getElementById('adult-unlock-form');
+      const error = document.getElementById('adult-lock-error');
+      const pass = document.getElementById('adult-passcode');
+      const submit = document.getElementById('adult-unlock-btn');
+      const status = document.getElementById('catalogue-status');
+      const grid = document.getElementById('catalogue-grid');
+
+      document.getElementById('adult-pass-toggle').addEventListener('click', function () {
+        const showing = pass.type === 'text';
+        pass.type = showing ? 'password' : 'text';
+        this.textContent = showing ? 'Show' : 'Hide';
+        this.setAttribute('aria-label', showing ? 'Show passcode' : 'Hide passcode');
+      });
+
+      async function loadAdultCatalogue() {
+        lock.hidden = true;
+        status.textContent = 'Loading restricted catalogue…';
+        try {
+          const response = await fetch('/api/adult', { credentials: 'same-origin', cache: 'no-store' });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || 'Access verification required.');
+          const items = data.results || [];
+          if (!items.length) {
+            status.textContent = data.error || 'No titles returned.';
+            status.classList.add('error');
+            return;
+          }
+          status.classList.add('hidden');
+          renderCards(grid, items);
+        } catch (e) {
+          lock.hidden = false;
+          status.textContent = 'Restricted content';
+          grid.innerHTML = '';
+        }
+      }
+
+      try {
+        const response = await fetch('/api/adult/access', { credentials: 'same-origin', cache: 'no-store' });
+        const state = await response.json();
+        if (response.ok && state.unlocked) {
+          await loadAdultCatalogue();
+        } else {
+          lock.hidden = false;
+          status.textContent = '18+ verification required';
+        }
+      } catch (_) {
+        lock.hidden = false;
+        status.textContent = '18+ verification required';
+      }
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        error.textContent = '';
+        if (!document.getElementById('adult-age-confirm').checked) {
+          error.textContent = 'Please confirm that you are 18 or older.';
+          return;
+        }
+        submit.disabled = true;
+        submit.textContent = 'Verifying…';
+        try {
+          const response = await fetch('/api/adult/unlock', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              ageConfirmed: true,
+              passcode: pass.value
+            })
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || 'Verification failed.');
+          pass.value = '';
+          await loadAdultCatalogue();
+        } catch (e) {
+          error.textContent = e.message;
+        } finally {
+          submit.disabled = false;
+          submit.innerHTML = 'Verify &amp; continue <span>›</span>';
+        }
+      });
+    })();
+  </script>
+  <script src="/js/navigation-performance.js" defer></script>
+  <script src="/js/pwa-install.js" defer></script>
+</body>
+</html>

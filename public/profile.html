@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#080b13">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>Profile — HYPERCINEMA</title>
+  <meta name="description" content="Your HYPERCINEMA account, membership and saved list.">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site-foundation.css?v=gold-base-20261225">
+  <link rel="stylesheet" href="css/profile-cinematic.css">
+  <link rel="stylesheet" href="/css/site-refinements.css?v=gold-cta-20261225">
+  <link rel="stylesheet" href="/css/hypercinema-mockup.css?v=mockup-v5-banners-20261225">
+</head>
+<body>
+  <header class="nav scrolled" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="logo"><img class="logo-img" src="assets/logo.png" alt="HYPERCINEMA" height="40"></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/movies">Movies</a>
+        <a href="/series">Series</a>
+        <a href="/live">Live TV</a>
+        <a href="/pricing">Plans</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost btn-sm profile-back-link" id="profile-back-link" aria-label="Go back">
+          <svg class="profile-back-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Back</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container profile-page profile-cinematic-page">
+    <div id="profile-root"></div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const backLink = document.getElementById('profile-back-link');
+      if (!backLink) return;
+      backLink.addEventListener('click', (event) => {
+        const referrer = document.referrer;
+        let cameFromThisSite = false;
+        try {
+          cameFromThisSite = !!referrer && new URL(referrer).origin === window.location.origin
+            && new URL(referrer).pathname !== window.location.pathname;
+        } catch (_) {}
+        if (cameFromThisSite && window.history.length > 1) {
+          event.preventDefault();
+          window.history.back();
+        }
+      });
+    });
+  </script>
+  <script src="js/auth.js"></script>
+  <script src="js/config.js"></script>
+  <script>
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[c]);
+    }
+
+    function renderProfile() {
+      const root = document.getElementById('profile-root');
+      if (!Auth.isLoggedIn()) {
+        root.innerHTML = `
+          <div class="profile-card profile-center">
+            <div class="profile-avatar profile-avatar-guest">♛</div>
+            <h1>Your account</h1>
+            <p class="muted">Sign in to unlock membership, My List and support.</p>
+            <div class="profile-actions">
+              <a class="btn btn-primary" href="/register">Create free account</a>
+              <a class="btn btn-ghost" href="/login">Sign in</a>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const user = Auth.getUser() || { email: Auth.getSession()?.email || 'Member' };
+      const name = user.name || user.email?.split('@')[0] || 'Member';
+      const initial = (name[0] || 'H').toUpperCase();
+      const email = user.email || '';
+      let statusLabel = 'Free account';
+      let trialNote = '';
+      if (user.trial && user.trialEnds) {
+        const left = user.trialEnds - Date.now();
+        if (left > 0) {
+          statusLabel = 'Free trial active';
+          trialNote = Math.ceil(left / 3600000) + 'h remaining';
+        } else {
+          statusLabel = 'Trial ended';
+          trialNote = 'Upgrade to keep watching';
+        }
+      } else if (user.planLabel) {
+        statusLabel = user.planLabel;
+      }
+
+      const saved = JSON.parse(localStorage.getItem('hypercinema_saved') || '[]');
+
+      root.innerHTML = `
+        <div class="profile-card profile-hero-card">
+          <div class="profile-avatar">${escapeHtml(initial)}</div>
+          <h1>${escapeHtml(name)}</h1>
+          <p class="profile-pill">${escapeHtml(statusLabel)}</p>
+          <p class="muted">${escapeHtml(email)}</p>
+          <p class="muted small">Member · Uganda</p>
+        </div>
+
+        <div class="profile-card">
+          <h2 class="profile-section-title">Membership</h2>
+          <div class="upgrade-banner">
+            <span class="upgrade-tag">Premium access</span>
+            <h3>Watch without limits</h3>
+            <p>Weekly, monthly or yearly — pay with MoMo or card.</p>
+            ${trialNote ? `<p class="small">${escapeHtml(trialNote)}</p>` : ''}
+            <a class="btn btn-primary btn-block" href="/pricing">View plans</a>
+          </div>
+        </div>
+
+        <div class="profile-card" id="saved-list">
+          <h2 class="profile-section-title">My List</h2>
+          <div class="saved-box">
+            ${saved.length
+              ? `<p class="center"><strong>${saved.length}</strong> saved title${saved.length === 1 ? '' : 's'}</p>`
+              : `<p class="muted center">Nothing saved yet</p>
+                 <p class="small muted center">Tap + My List on any title.</p>`}
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <h2 class="profile-section-title">Support</h2>
+          <a class="profile-row" href="https://wa.me/256747662133" target="_blank" rel="noopener">
+            <span class="profile-row-icon whatsapp">WA</span>
+            <div><strong>WhatsApp</strong><span class="muted">Fast help</span></div>
+          </a>
+          <a class="profile-row" href="https://t.me/Agentisaac256" target="_blank" rel="noopener">
+            <span class="profile-row-icon telegram">TG</span>
+            <div><strong>Telegram</strong><span class="muted">Desk support</span></div>
+          </a>
+          <a class="profile-row" href="https://whatsapp.com/channel/0029VbEbcWSJJhzP6FFCkK1r" target="_blank" rel="noopener">
+            <span class="profile-row-icon updates">UP</span>
+            <div><strong>Updates</strong><span class="muted">News &amp; releases</span></div>
+          </a>
+        </div>
+
+        <button type="button" class="btn btn-ghost btn-block signout-btn" id="btn-signout">Sign out</button>
+      `;
+
+      document.getElementById('btn-signout')?.addEventListener('click', () => Auth.logout());
+    }
+    document.addEventListener('DOMContentLoaded', renderProfile);
+  </script>
+  <script src="/js/navigation-performance.js" defer></script>
+  <script src="/js/pwa-install.js" defer></script>
+</body>
+</html>
